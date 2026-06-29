@@ -1,0 +1,13 @@
+{
+  "name": "Tone Farm",
+  "short_name": "Tone Farm",
+  "icons": [
+    { "src": "/assets/brand/png/tonefarm_icon_192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/brand/png/tonefarm_icon_256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "/assets/brand/png/tonefarm_icon_512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/brand/png/tonefarm_appicon_1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ],
+  "theme_color": "#141416",
+  "background_color": "#141416",
+  "display": "standalone"
+}
