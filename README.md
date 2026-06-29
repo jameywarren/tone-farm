@@ -11,7 +11,7 @@ Static site served by **GitHub Pages** from the `main` branch root (mirrors the 
 - `index.html` — the whole site (single file, no build step)
 - `CNAME` — custom domain `tone.farm`
 - `.nojekyll` — serve files as-is, skip Jekyll
-- `assets/brand/` — Tone Farm app icon (amp cabinet + wave-W grille) + favicons + the Warren Labs mark
+- `assets/brand/` — favicon / app-icon (dark brand tile + amber wave-W mark, `tonefarm_favicon_*`), the amp-cabinet product image (`tonefarm_appicon_1024`, used for the OG/social card), and the Warren Labs mark
 
 Deploy = push to `main`. No build, no Actions.
 
