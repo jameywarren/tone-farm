@@ -53,6 +53,20 @@ a{color:inherit}
 .notify-input:focus{border-color:rgba(240,166,68,.6)}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
+
+<!-- Meta Pixel — dormant until a real ID is set below (privacy-first default) -->
+<script>
+(function () {
+  // ── Set your Meta Pixel ID here to switch tracking ON ───────────────────
+  // Find it in Meta Events Manager → Data sources. Leave as-is to stay OFF:
+  // with no valid ID, no Facebook script loads and no cookies are set.
+  var TF_PIXEL_ID = 'YOUR_PIXEL_ID';
+  if (!/^\d{6,}$/.test(TF_PIXEL_ID)) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', TF_PIXEL_ID);
+  fbq('track', 'PageView');
+})();
+</script>
 </head>
 <body>
 
@@ -279,12 +293,15 @@ a{color:inherit}
     <p style="margin:20px auto 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:48ch">No mailing-list spam, no launch hype. Occasional notes from the bench as Tone Farm comes together — and the day the real rooms get captured.</p>
 
     <form id="notify-form" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px">
-      <input id="notify-email" type="email" required placeholder="you@studio.com" autocomplete="email" class="notify-input" style="flex:1 1 260px;min-width:0;max-width:340px;background:#1b1c1f;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:13px 16px;color:#efece7;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.02em;outline:none"/>
+      <input id="notify-email" name="email" type="email" required placeholder="you@studio.com" autocomplete="email" class="notify-input" style="flex:1 1 260px;min-width:0;max-width:340px;background:#1b1c1f;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:13px 16px;color:#efece7;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.02em;outline:none"/>
+      <input type="hidden" name="_subject" value="New Tone Farm waitlist signup"/>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"/>
       <button type="submit" class="btn-amber" style="flex:0 0 auto;padding:13px 24px;background:#f0a644;color:#161618;font:700 12px 'Barlow',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:none;border-radius:6px;cursor:pointer">Notify me</button>
     </form>
     <div id="notify-done" style="display:none;margin-top:36px;align-items:center;gap:10px;background:#1b1c1f;border:1px solid rgba(240,166,68,.4);border-radius:6px;padding:14px 22px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#f0a644">
-      <span style="width:7px;height:7px;border-radius:50%;background:#f0a644;box-shadow:0 0 7px rgba(240,166,68,.7)"></span><span>YOUR MAIL APP IS OPEN — HIT SEND AND YOU'RE ON THE LIST</span>
+      <span style="width:7px;height:7px;border-radius:50%;background:#f0a644;box-shadow:0 0 7px rgba(240,166,68,.7)"></span><span id="notify-done-text">YOU'RE ON THE LIST — NOTES FROM THE BENCH INCOMING</span>
     </div>
+    <div id="notify-error" style="display:none;margin-top:22px;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#e0955a">SOMETHING WENT SIDEWAYS — EMAIL JAMEY@JAMEYWARREN.COM AND I'LL ADD YOU.</div>
 
     <p style="margin:26px 0 0;font:500 13px 'Barlow',sans-serif;color:#8d8a84">Or read the lab notes at <a href="https://warrenlabs.com" class="lab-link" style="color:#f0a644;text-decoration:none;border-bottom:1px solid rgba(240,166,68,.4)">warrenlabs.com →</a></p>
   </div>
@@ -358,20 +375,72 @@ a{color:inherit}
     });
   });
 
-  // --- Follow-the-build: mailto handoff -----------------------------------
-  var form = document.getElementById('notify-form');
-  var done = document.getElementById('notify-done');
+  // --- Follow-the-build: waitlist capture ---------------------------------
+  // Posts the email to a form backend, fires a Meta Pixel "Lead" on success,
+  // and shows an inline confirmation.
+  //
+  // SETUP: create a free form at https://formspree.io, point it at your inbox,
+  // and paste its endpoint below (looks like https://formspree.io/f/abcdwxyz).
+  // Until that's set, the form quietly falls back to the old mailto handoff so
+  // the live site never has a dead signup box.
+  var FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+  var form     = document.getElementById('notify-form');
+  var done     = document.getElementById('notify-done');
+  var doneText = document.getElementById('notify-done-text');
+  var errEl    = document.getElementById('notify-error');
+
+  function showDone(msg) {
+    if (doneText && msg) doneText.textContent = msg;
+    if (errEl) errEl.style.display = 'none';
+    form.style.display = 'none';
+    if (done) done.style.display = 'inline-flex';
+  }
+  function trackLead() {
+    if (window.fbq) { try { fbq('track', 'Lead'); } catch (e) {} }
+  }
+  function mailtoFallback(email) {
+    var subject = 'Follow the Tone Farm build';
+    var body = "Please keep me posted on Tone Farm as it comes together.\n\nMy email: " + email + "\n";
+    window.location.href = 'mailto:jamey@jameywarren.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    showDone("YOUR MAIL APP IS OPEN — HIT SEND AND YOU'RE ON THE LIST");
+  }
+
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = (document.getElementById('notify-email').value || '').trim();
-      var subject = 'Follow the Tone Farm build';
-      var body = "Please keep me posted on Tone Farm as it comes together.\n\nMy email: " + email + "\n";
-      window.location.href = 'mailto:jamey@jameywarren.com'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-      form.style.display = 'none';
-      if (done) done.style.display = 'inline-flex';
+      if (!email) return;
+
+      // Endpoint not configured yet → keep the mailto handoff working.
+      if (FORM_ENDPOINT.indexOf('YOUR_FORM_ID') !== -1) {
+        trackLead();
+        mailtoFallback(email);
+        return;
+      }
+
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      if (errEl) errEl.style.display = 'none';
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      }).then(function (res) {
+        if (res.ok) {
+          trackLead();
+          showDone("YOU'RE ON THE LIST — NOTES FROM THE BENCH INCOMING");
+        } else {
+          if (btn) { btn.disabled = false; btn.textContent = 'Notify me'; }
+          if (errEl) errEl.style.display = 'block';
+        }
+      }).catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = 'Notify me'; }
+        if (errEl) errEl.style.display = 'block';
+      });
     });
   }
 })();
