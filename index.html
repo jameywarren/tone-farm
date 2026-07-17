@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tone Farm — a complete guitar signal chain in software</title>
-<meta name="description" content="A complete guitar signal chain in software — pedals, amp, cab, and the room it's played in. A curated studio built by a 25-year pro-audio engineer who'd rather measure than market. In development.">
+<title>Tone Farm — three amps, six mics, one plugin</title>
+<meta name="description" content="A guitar amp and effects plugin for macOS. Three amps run at once, each with its own cab, its own two mics, and its own channel strip. Built by Jamey Warren at a studio in Livingston, Montana. In development.">
 
-<meta property="og:title" content="Tone Farm — a complete guitar signal chain in software">
-<meta property="og:description" content="Pedals, amp, cab, and the room it's played in. A curated studio assembled by a working engineer — honest about what's proven and what's still a prototype. A Warren Labs product.">
+<meta property="og:title" content="Tone Farm — three amps, six mics, one plugin">
+<meta property="og:description" content="Three amps run at once, each with its own cab, its own two mics, and its own channel strip. A guitar plugin for macOS, in development. A Warren Labs product.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tone.farm/">
-<meta property="og:image" content="https://tone.farm/assets/brand/png/tonefarm_appicon_1024.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://tone.farm/assets/brand/png/tonefarm_appicon_1024.png">
+<meta property="og:image" content="https://tone.farm/assets/brand/png/tonefarm_og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tone.farm/assets/brand/png/tonefarm_og.png">
 <meta name="theme-color" content="#141416">
 
 <!-- Tone Farm favicon — dark brand tile + amber wave-W mark -->
@@ -30,10 +32,9 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#141416;color:#e9e6e1;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:rgba(240,166,68,.28)}
 a{color:inherit}
+img{max-width:100%}
 @keyframes tfPulse{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes tfDecay{0%,100%{opacity:.92}50%{opacity:.5}}
 .tf-pulse{animation:tfPulse 2.4s ease-in-out infinite}
-.tf-decay{animation:tfDecay 1.6s ease-in-out infinite}
 /* hover states (ported from the design's style-hover hints) */
 .nav-link{color:#8d8a84;text-decoration:none;transition:color .18s ease}
 .nav-link:hover{color:#f0a644}
@@ -51,6 +52,12 @@ a{color:inherit}
 .lab-link:hover{border-bottom-color:#f0a644}
 .notify-input{transition:border-color .18s ease}
 .notify-input:focus{border-color:rgba(240,166,68,.6)}
+/* plugin screenshots */
+.shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px -44px rgba(0,0,0,.95)}
+.cap{margin:14px 2px 0;font:400 12.5px/1.6 'JetBrains Mono',monospace;letter-spacing:.01em;color:#5c5a56}
+.spec{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.spec:last-child{border-bottom:none}
+.spec-k{flex:0 0 auto;width:8px;height:8px;margin-top:7px;border-radius:50%;background:rgba(240,166,68,.55)}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
 
@@ -78,86 +85,95 @@ a{color:inherit}
       </svg>
       <span style="font-family:'Barlow',sans-serif;font-weight:600;font-size:22px;line-height:1;color:#efece7;letter-spacing:.005em">Tone Farm</span>
     </a>
-    <nav style="display:flex;align-items:center;gap:clamp(13px,2.4vw,30px);flex-wrap:wrap">
+    <nav style="display:flex;align-items:center;gap:clamp(13px,2.2vw,26px);flex-wrap:wrap">
+      <a href="#rig" class="nav-link" style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.16em">THE RIG</a>
       <a href="#rooms" class="nav-link" style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.16em">THE ROOMS</a>
       <a href="#chain" class="nav-link" style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.16em">THE CHAIN</a>
-      <a href="#thesis" class="nav-link" style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.16em">THE THESIS</a>
+      <a href="#status" class="nav-link" style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.16em">WHAT'S DONE</a>
       <a href="#follow" class="cta-pill" style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#161618;background:#f0a644;padding:8px 14px;border-radius:5px;text-decoration:none">FOLLOW THE BUILD</a>
     </nav>
   </div>
 </header>
 
-<section id="top" style="position:relative;overflow:hidden;padding:clamp(72px,11vw,150px) clamp(20px,5vw,48px) clamp(64px,8vw,108px)">
-  <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 64% 26%,#000,transparent 78%);mask-image:radial-gradient(ellipse 80% 70% at 64% 26%,#000,transparent 78%)"></div>
-  <div style="position:relative;max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(44px,6vw,80px);align-items:center">
-    <div style="flex:1 1 360px;min-width:300px">
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:30px">
+<section id="top" style="position:relative;overflow:hidden;padding:clamp(64px,9vw,110px) clamp(20px,5vw,48px) clamp(56px,7vw,88px)">
+  <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse 78% 60% at 50% 18%,#000,transparent 76%);mask-image:radial-gradient(ellipse 78% 60% at 50% 18%,#000,transparent 76%)"></div>
+  <div style="position:relative;max-width:1140px;margin:0 auto">
+    <div style="max-width:760px">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px">
         <span style="display:inline-flex;align-items:center;gap:7px;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#f0a644;border:1px solid rgba(240,166,68,.4);padding:6px 11px;border-radius:4px">
           <span class="tf-pulse" style="width:6px;height:6px;border-radius:50%;background:#f0a644"></span>IN DEVELOPMENT
         </span>
         <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#6b6863">A WARREN LABS PRODUCT</span>
       </div>
-      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(60px,9.5vw,124px);line-height:.9;letter-spacing:.005em;color:#efece7">Tone Farm</h1>
-      <p style="margin:30px 0 0;font:500 clamp(19px,2.3vw,27px)/1.36 'Barlow',sans-serif;color:#cdc9c2;max-width:31ch">A complete guitar signal chain in software — pedals, amp, cab, and the room it's played in.</p>
-      <p style="margin:20px 0 0;font:400 16px/1.62 'Barlow',sans-serif;color:#8d8a84;max-width:48ch">A curated studio, not an artist clone. Built by a 25-year pro-audio engineer who'd rather measure than market — and stays honest about what's proven and what's still a prototype.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:38px">
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(58px,9vw,118px);line-height:.9;letter-spacing:.005em;color:#efece7">Tone Farm</h1>
+      <p style="margin:28px 0 0;font:500 clamp(20px,2.4vw,29px)/1.34 'Barlow',sans-serif;color:#cdc9c2;max-width:30ch">Three amps run at once. Each one has its own cab, its own two mics, and its own channel strip.</p>
+      <p style="margin:20px 0 0;font:400 16px/1.62 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">A guitar amp and effects plugin for macOS. Every picture on this page is a screenshot of it running. It isn't finished: the sound is still being voiced by ear. The page below says which parts are which.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
         <a href="#follow" class="btn-amber" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;background:#f0a644;color:#161618;font:700 12px 'Barlow',sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:5px;text-decoration:none">Follow the build <span style="font-family:'JetBrains Mono',monospace">→</span></a>
-        <a href="#rooms" class="btn-ghost" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;background:transparent;color:#cdc9c2;font:600 12px 'Barlow',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.16);border-radius:5px;text-decoration:none">See the rooms</a>
+        <a href="#status" class="btn-ghost" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;background:transparent;color:#cdc9c2;font:600 12px 'Barlow',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.16);border-radius:5px;text-decoration:none">What's done</a>
       </div>
     </div>
 
-    <div style="flex:1 1 360px;min-width:320px;max-width:540px">
-      <div style="background:#0d0e10;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:clamp(22px,3vw,30px);box-shadow:0 20px 56px -34px rgba(0,0,0,.95)">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-          <span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#8d8a84">FREQUENCY RESPONSE — AMP + 1×12 CAB</span>
-          <span style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#f0a644;border:1px solid rgba(240,166,68,.4);padding:3px 8px;border-radius:3px">MODELED</span>
-        </div>
-        <svg viewBox="0 0 500 236" width="100%" height="auto" style="display:block;overflow:visible">
-          <g font-family="'JetBrains Mono', monospace" font-size="10" fill="#5c5a56">
-            <line x1="40" y1="30" x2="500" y2="30" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-            <text x="0" y="34">+12</text>
-            <line x1="40" y1="105" x2="500" y2="105" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
-            <text x="10" y="109">0</text>
-            <line x1="40" y1="180" x2="500" y2="180" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-            <text x="2" y="184">-12</text>
-            <text x="56" y="222">100</text>
-            <text x="244" y="222">1k</text>
-            <text x="432" y="222">10k</text>
-            <text x="468" y="222">Hz</text>
-          </g>
-          <line x1="66" y1="30" x2="66" y2="196" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="252" y1="30" x2="252" y2="196" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="440" y1="30" x2="440" y2="196" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <!-- 0 dB unity reference -->
-          <line x1="40" y1="105" x2="494" y2="105" stroke="rgba(255,255,255,.22)" stroke-width="1.4" stroke-dasharray="3 4"/>
-          <!-- Modeled amp + guitar-cab response: low-end roll-off, ~150 Hz cab resonance,
-               gentle low-mid dip, 2.5 kHz presence peak, and the characteristic
-               speaker-cab high-frequency cliff above ~5 kHz. -->
-          <path d="M50,131 C70,128 78,99 90,97 C104,95 112,101 124,103 C146,107 156,116 170,115 C192,113 200,111 214,110 C236,108 244,101 254,99 C272,95 282,86 292,83 C306,79 318,73 328,74 C342,75 350,79 358,82 C370,87 378,98 388,108 C398,118 404,138 412,154 C420,170 426,182 434,187 C446,193 456,194 468,194"
-                fill="none" stroke="#f0a644" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
-        <div style="display:flex;align-items:center;gap:18px;margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.06)">
-          <span style="display:inline-flex;align-items:center;gap:7px;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#8d8a84"><span style="width:16px;height:2px;background:#f0a644;border-radius:1px"></span>MODELED RESPONSE</span>
-          <span style="display:inline-flex;align-items:center;gap:7px;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#6b6863"><span style="width:16px;height:0;border-top:2px dashed rgba(255,255,255,.4)"></span>0 dB UNITY</span>
-        </div>
-      </div>
-      <p style="margin:14px 4px 0;font:400 11.5px/1.55 'JetBrains Mono',monospace;letter-spacing:.01em;color:#5c5a56">Modeled curve shown — the high-end cliff above 5 kHz is the speaker cab, not a filter. The measured response of the real signal path replaces it as each section is finished.</p>
-    </div>
+    <figure style="margin:clamp(44px,6vw,72px) 0 0">
+      <img src="/assets/shots/tonefarm-amps.webp" width="2400" height="1425" class="shot" alt="The Tone Farm plugin's Amps page: three amp heads side by side — Modern Crunch, American Drive and Vintage Tweed — above a shared control panel with volume, tremolo and spring reverb.">
+      <figcaption class="cap">The Amps page. Three heads, always blending. This is what opens when you load the plugin.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="rooms" style="position:relative;background:#18181b;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:clamp(76px,9vw,132px) clamp(20px,5vw,48px)">
+<section id="rig" style="background:#18181b;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:clamp(70px,8vw,120px) clamp(20px,5vw,48px)">
   <div style="max-width:1140px;margin:0 auto">
     <div style="max-width:680px">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
         <span style="width:38px;height:1px;background:#f0a644"></span>
-        <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">THE SIGNATURE — A REAL PLACE</span>
+        <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">THE RIG</span>
       </div>
-      <h2 style="margin:0;font:600 clamp(32px,4.6vw,54px)/1.06 'Barlow',sans-serif;letter-spacing:-.015em;color:#efece7;max-width:16ch">The studio lives in an old school building.</h2>
-      <p style="margin:24px 0 0;font:400 17px/1.62 'Barlow',sans-serif;color:#9a9893;max-width:60ch">Most reverbs are math. Tone Farm's are a place. Two spaces inside the building — captured and built right into the chain — so what you play lands somewhere real.</p>
+      <h2 style="margin:0;font:600 clamp(32px,4.4vw,52px)/1.06 'Barlow',sans-serif;letter-spacing:-.015em;color:#efece7;max-width:15ch">Three amps. None of them switch off.</h2>
+      <p style="margin:24px 0 0;font:400 17px/1.62 'Barlow',sans-serif;color:#9a9893;max-width:62ch">There's no channel switch and no solo button. The three amps always blend. That's the point: you build one sound out of three heads, the way you would if you had them in a room and a hand on the faders.</p>
+      <p style="margin:16px 0 0;font:400 17px/1.62 'Barlow',sans-serif;color:#9a9893;max-width:62ch">Six voicings to choose from: American Clean, American Combo, American Drive, Modern Crunch, Vintage Tweed, Boutique Chime. Any of them in any slot. Run three of the same one if that's what the song wants.</p>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;gap:26px;margin-top:50px">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(30px,5vw,64px);margin-top:52px">
+      <div style="flex:1 1 380px;min-width:300px">
+        <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#8d8a84;margin-bottom:6px">WHAT EACH AMP OWNS</div>
+        <div class="spec"><span class="spec-k"></span><p style="margin:0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#cdc9c2"><strong style="color:#efece7;font-weight:600">Its own cab.</strong> Eight configurations, 1×10 up to 2×15, open or closed back.</p></div>
+        <div class="spec"><span class="spec-k"></span><p style="margin:0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#cdc9c2"><strong style="color:#efece7;font-weight:600">Its own two mics.</strong> Eleven models across dynamics, condensers and ribbons, each with position, distance, level, pan and phase.</p></div>
+        <div class="spec"><span class="spec-k"></span><p style="margin:0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#cdc9c2"><strong style="color:#efece7;font-weight:600">Its own channel strip.</strong> Six-band EQ and a compressor, with Clean, FET and Opto models.</p></div>
+        <div class="spec"><span class="spec-k"></span><p style="margin:0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#cdc9c2"><strong style="color:#efece7;font-weight:600">Its own tremolo and spring reverb</strong>, sitting before the cab so the wobble gets miked the way it would on a real amp.</p></div>
+        <div class="spec"><span class="spec-k"></span><p style="margin:0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#cdc9c2"><strong style="color:#efece7;font-weight:600">Its own send</strong> into the room all three share.</p></div>
+      </div>
+      <div style="flex:1 1 320px;min-width:280px;display:flex;align-items:center">
+        <div style="background:#1b1c1f;border:1px solid rgba(240,166,68,.2);border-radius:12px;padding:clamp(26px,3.4vw,38px)">
+          <p style="margin:0;font:600 clamp(21px,2.6vw,29px)/1.24 'Barlow',sans-serif;letter-spacing:-.01em;color:#efece7">Three amps, two mics each. Six microphones open at once.</p>
+          <p style="margin:18px 0 0;font:400 15.5px/1.64 'Barlow',sans-serif;color:#9a9893">There's no pan knob on the amps. The mic pans place them, because that's the control that does the job.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure style="margin:clamp(40px,5vw,64px) 0 0">
+      <img src="/assets/shots/tonefarm-console.webp" width="2400" height="1425" loading="lazy" class="shot" alt="The Console page: three vertical channel strips, one per amp, each labelled with its amp name and carrying a six-band EQ and a compressor with gain-reduction metering.">
+      <figcaption class="cap">The Console page. Three amps, three channel strips. The EQ and the compressor belong to the amp, not to the plugin.</figcaption>
+    </figure>
+
+    <figure style="margin:clamp(30px,4vw,44px) 0 0">
+      <img src="/assets/shots/tonefarm-mics.webp" width="2400" height="1425" loading="lazy" class="shot" alt="The Mics page: a large speaker cone in the centre with two draggable microphone markers on it, flanked by a control strip for each mic, and a row of cabinet configurations along the bottom.">
+      <figcaption class="cap">The Mics page. Two mics on the cone, dragged where you want them. Underneath: the eight cabs, open back or closed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="rooms" style="padding:clamp(70px,8vw,120px) clamp(20px,5vw,48px)">
+  <div style="max-width:1140px;margin:0 auto">
+    <div style="max-width:680px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+        <span style="width:38px;height:1px;background:#f0a644"></span>
+        <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">THE ROOMS</span>
+      </div>
+      <h2 style="margin:0;font:600 clamp(32px,4.4vw,52px)/1.06 'Barlow',sans-serif;letter-spacing:-.015em;color:#efece7;max-width:16ch">Sanctuary and Old School.</h2>
+      <p style="margin:24px 0 0;font:400 17px/1.62 'Barlow',sans-serif;color:#9a9893;max-width:62ch">Two rooms in a former school building in Livingston, Montana: the auditorium and the stairwell. They're the reason the plugin has the shape it has, and they're the two rooms it's named for.</p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:26px;margin-top:48px">
       <div class="room-card engaged" data-room="Sanctuary" role="button" tabindex="0" aria-pressed="true" style="flex:1 1 360px;min-width:300px;cursor:pointer;background:#1b1c1f;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px 32px 28px">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
           <div>
@@ -167,14 +183,11 @@ a{color:inherit}
           <span class="room-engaged" style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#161618;background:#f0a644;padding:4px 8px;border-radius:3px;white-space:nowrap">● ENGAGED</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:18px">
-          <span style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#161618;background:#f0a644;padding:4px 9px;border-radius:3px">RT60 ≈ 2.4 s</span>
           <span style="font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9a9893;border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:3px">LUSH</span>
           <span style="font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9a9893;border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:3px">LONG TAIL</span>
           <span style="font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9a9893;border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:3px">WARM LOW-MID</span>
         </div>
-        <div class="decay tf-decay" data-decay="Sanctuary" style="display:flex;align-items:flex-end;gap:1px;height:62px;margin:24px 0 22px"></div>
-        <p style="margin:0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#9a9893">Lush, long, enveloping. A warm sense of place that sits under everything you play — the sound of air in a big wooden room.</p>
-        <div style="margin-top:20px;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.13em;color:#6b6863">APPROXIMATION NOW <span style="color:#f0a644">→</span> MEASURED IR (PLANNED)</div>
+        <p style="margin:22px 0 0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#9a9893">The big one. Long, lush and enveloping, with the pre-delay range to put real distance behind the amp. It's the sound of air in a large wooden room, and it's what the plugin loads by default.</p>
       </div>
 
       <div class="room-card" data-room="Old School" role="button" tabindex="0" aria-pressed="false" style="flex:1 1 360px;min-width:300px;cursor:pointer;background:#1b1c1f;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px 32px 28px">
@@ -186,111 +199,135 @@ a{color:inherit}
           <span class="room-engaged" style="display:none;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#161618;background:#f0a644;padding:4px 8px;border-radius:3px;white-space:nowrap">● ENGAGED</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:18px">
-          <span style="font:600 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#161618;background:#f0a644;padding:4px 9px;border-radius:3px">RT60 ≈ 1.0 s</span>
           <span style="font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9a9893;border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:3px">BRIGHT</span>
           <span style="font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9a9893;border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:3px">PUNCHY</span>
           <span style="font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9a9893;border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:3px">HARD REFLECTIONS</span>
         </div>
-        <div class="decay tf-decay" data-decay="Old School" style="display:flex;align-items:flex-end;gap:1px;height:62px;margin:24px 0 22px"></div>
-        <p style="margin:0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#9a9893">Bright, punchy, hard reflections — the drums-at-the-bottom-of-the-stairwell, Led-Zeppelin-room sound. Fast, aggressive, alive.</p>
-        <div style="margin-top:20px;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.13em;color:#6b6863">APPROXIMATION NOW <span style="color:#f0a644">→</span> MEASURED IR (PLANNED)</div>
+        <p style="margin:22px 0 0;font:400 15.5px/1.6 'Barlow',sans-serif;color:#9a9893">Small, bright and comby: drums at the bottom of the stairs. It's the only room with 6 dB of drive on the tail and a compressor of its own on the wet return, which is what makes it snap back at you instead of decaying politely.</p>
       </div>
     </div>
 
-    <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:clamp(30px,5vw,64px);background:#1b1c1f;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:clamp(30px,4vw,46px)">
+    <div style="margin-top:26px;background:#18181b;border:1px solid rgba(240,166,68,.22);border-radius:12px;padding:clamp(30px,4vw,48px)">
+      <span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">WHERE THEY ACTUALLY STAND</span>
+      <p style="margin:18px 0 0;font:600 clamp(22px,3vw,34px)/1.2 'Barlow',sans-serif;letter-spacing:-.01em;color:#efece7;max-width:24ch">Both rooms are algorithmic today. Neither one has been captured.</p>
+      <p style="margin:20px 0 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:66ch">What ships right now is a feedback-delay-network reverb per room, voiced by ear against the memory of the place. It sounds good. It isn't the room. Inside the plugin the convolution path is already wired up and sitting empty, waiting on the measurement.</p>
+      <p style="margin:14px 0 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:66ch">When the auditorium and the stairwell get measured, each room swaps to an impulse response of the actual space. In the code that's a one-line change, because it was built for it from the start. You'll hear the difference, and this page will say the day it happens.</p>
+    </div>
+
+    <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:clamp(30px,5vw,64px);background:#1b1c1f;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:clamp(30px,4vw,46px)">
       <div style="flex:0 0 auto">
         <span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">THE PLACE</span>
         <div style="margin-top:14px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#8d8a84;line-height:1.9">LIVINGSTON, MT<br>A FORMER SCHOOL<br>BUILT BY JAMEY WARREN</div>
       </div>
-      <p style="flex:1 1 320px;min-width:280px;margin:0;font:400 16.5px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:62ch">Sanctuary and Old School aren't presets — they're two spaces in a former school building in Livingston, Montana. It's the studio Jamey Warren built after 25 years in pro audio: Grace Design's first employee, later HeadRoom's CEO. The auditorium and the stairwell are real rooms in a real building. The plugin's only job is to put you back in them.</p>
+      <p style="flex:1 1 320px;min-width:280px;margin:0;font:400 16.5px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:62ch">Jamey Warren spent 25 years in pro audio, first as Grace Design's first employee and later as HeadRoom's CEO. Then he built a studio in an old school building in Montana. The auditorium and the stairwell are real rooms with real doors. Getting them into a plugin honestly is the long part of the job, and it's the part still in front of him.</p>
     </div>
 
-    <div style="margin-top:30px;background:#18181b;border:1px solid rgba(240,166,68,.2);border-radius:12px;padding:clamp(30px,4vw,48px)">
-      <span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">FROM THE BENCH</span>
-      <p style="margin:18px 0 0;font:600 clamp(23px,3.2vw,36px)/1.18 'Barlow',sans-serif;letter-spacing:-.01em;color:#efece7;max-width:22ch">We shipped our best approximation. Then we go and measure the real thing.</p>
-      <p style="margin:20px 0 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:64ch">Both rooms ship today as careful models — close, but not the place. When the auditorium and the stairwell are captured, those models get replaced with measured impulse responses of the actual spaces. Nothing about that swap is hidden. It is the whole point.</p>
-    </div>
+    <figure style="margin:clamp(40px,5vw,64px) 0 0">
+      <img src="/assets/shots/tonefarm-effects.webp" width="2400" height="1425" loading="lazy" class="shot" alt="The Effects page: a stereo delay unit showing 120 BPM on its display, above a reverb unit with SANCTUARY loaded as the reverb program and controls for mix, pre-delay, decay, low cut and high cut.">
+      <figcaption class="cap">The Effects page with Sanctuary loaded. Six rooms in the slot: Sanctuary, Old School, Hall, Plate, Chamber, Room.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="chain" style="padding:clamp(76px,9vw,132px) clamp(20px,5vw,48px)">
+<section id="chain" style="background:#18181b;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:clamp(70px,8vw,120px) clamp(20px,5vw,48px)">
   <div style="max-width:1140px;margin:0 auto">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;justify-content:center">
       <span style="width:38px;height:1px;background:#f0a644"></span>
-      <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">THE CHAIN — SIX SECTIONS, IN ORDER</span>
+      <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">THE CHAIN — SIX PAGES, IN SIGNAL ORDER</span>
       <span style="width:38px;height:1px;background:#f0a644"></span>
     </div>
-    <h2 style="margin:0 auto;text-align:center;font:600 clamp(28px,4vw,44px)/1.1 'Barlow',sans-serif;letter-spacing:-.015em;color:#efece7;max-width:18ch">A full studio signal path.</h2>
-    <p style="margin:18px auto 0;text-align:center;font:400 16px/1.6 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">Every section a working engineer would reach for, in the order the signal travels — ending in the room it's played in.</p>
+    <h2 style="margin:0 auto;text-align:center;font:600 clamp(28px,3.8vw,42px)/1.1 'Barlow',sans-serif;letter-spacing:-.015em;color:#efece7;max-width:20ch">Pedals, Amps, Mics, Console, Studio, Effects.</h2>
+    <p style="margin:18px auto 0;text-align:center;font:400 16px/1.6 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">Six pages, laid out in the order the signal travels. The order is fixed, because that's the order it happens in.</p>
 
-    <div style="position:relative;max-width:740px;margin:58px auto 0">
+    <div style="position:relative;max-width:740px;margin:52px auto 0">
       <div style="position:absolute;left:23px;top:24px;bottom:24px;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(240,166,68,.55))"></div>
 
       <div style="position:relative;display:flex;gap:24px;padding:16px 0">
-        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #141416">01</div>
-        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Pedals</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:54ch">Boost, compressor, overdrive, and the front-of-chain shaping that gives the tone its character before it reaches the amp.</p></div>
+        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #18181b">01</div>
+        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Pedals</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">Six on the board: Transpose, Boost, Envelope Filter, Overdrive, Distortion, Delay. The overdrive runs Transparent, Warm or Bright. The distortion does Crunch, Punch or Fuzz. The delay is Analog, Tape or Digital. Mono, out in front, like a board on the floor.</p></div>
       </div>
       <div style="position:relative;display:flex;gap:24px;padding:16px 0">
-        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #141416">02</div>
-        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Verb &amp; Trem</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:54ch">Spring reverb and tremolo, placed early the way classic amps do it — ambience and movement before the preamp.</p></div>
+        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #18181b">02</div>
+        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Amps</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">The three heads and their tone stacks, plus the tremolo and spring tank each one carries. Six voicings, any slot, always blending.</p></div>
       </div>
       <div style="position:relative;display:flex;gap:24px;padding:16px 0">
-        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #141416">03</div>
-        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Amp</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:54ch">The amplifier voicing — preamp gain, the tone stack, and the way a power amp pushes back as you dig in.</p></div>
+        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #18181b">03</div>
+        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Mics</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">A cab per amp and two mics on it. Where you put them is most of the sound, so this page is mostly a big speaker and two things to drag around on it.</p></div>
       </div>
       <div style="position:relative;display:flex;gap:24px;padding:16px 0">
-        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #141416">04</div>
-        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Cab &amp; Mic</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:54ch">Speaker cabinet, microphone choice, and placement — where most of the sound actually lives. Move the mic, change everything.</p></div>
+        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #18181b">04</div>
+        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Console</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">A channel strip per amp. Six-band EQ, and a compressor with an advanced panel when you want the threshold, ratio, attack and release rather than one knob.</p></div>
       </div>
       <div style="position:relative;display:flex;gap:24px;padding:16px 0">
-        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #141416">05</div>
-        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">EQ &amp; Dynamics</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:54ch">Corrective and tone-shaping EQ, compression, gating. The engineer's tools — measured and surgical.</p></div>
+        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#1c1d20;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f0a644;box-shadow:0 0 0 5px #18181b">05</div>
+        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#efece7">Studio</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#8d8a84;max-width:56ch">All three amps send into one shared tracking room, then the sum hits a glue compressor and a tape stage. This is the page that stops it sounding like three separate plugins.</p></div>
       </div>
       <div style="position:relative;display:flex;gap:24px;padding:16px 0">
-        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#241d12;border:1px solid rgba(240,166,68,.4);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f7b85e;box-shadow:0 0 0 5px #141416,0 0 16px rgba(240,166,68,.25)">06</div>
-        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f0a644">Time &amp; Space</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#9a9893;max-width:54ch">Delay, modulation, and the captured rooms — <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#efece7">Sanctuary</span> and <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#efece7">Old School</span> live here. Where it all lands.</p></div>
+        <div style="position:relative;z-index:1;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#241d12;border:1px solid rgba(240,166,68,.4);display:flex;align-items:center;justify-content:center;font:600 13px 'JetBrains Mono',monospace;color:#f7b85e;box-shadow:0 0 0 5px #18181b,0 0 16px rgba(240,166,68,.25)">06</div>
+        <div style="padding-top:2px"><div style="font:600 15px 'Barlow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f0a644">Effects</div><p style="margin:6px 0 0;font:400 14.5px/1.55 'Barlow',sans-serif;color:#9a9893;max-width:56ch">Stereo delay, tape or digital, free or locked to the host, with ping-pong if you want it. Then the rooms, and a doubler. <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#efece7">Sanctuary</span> and <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#efece7">Old School</span> live here.</p></div>
       </div>
+    </div>
+
+    <figure style="margin:clamp(44px,5vw,64px) 0 0">
+      <img src="/assets/shots/tonefarm-pedals.webp" width="2400" height="1425" loading="lazy" class="shot" alt="The Pedals page: six stompboxes on a velcro board in two rows of three — Transpose, Boost, Envelope Filter, Overdrive, Distortion and Delay — each with knobs, a footswitch and a voicing label.">
+      <figcaption class="cap">The Pedals page. Six boxes on a board. The delay's display is showing its live time in milliseconds.</figcaption>
+    </figure>
+
+    <figure style="margin:clamp(30px,4vw,44px) 0 0">
+      <img src="/assets/shots/tonefarm-studio.webp" width="2400" height="1425" loading="lazy" class="shot" alt="The Studio page: a tracking-room unit with Free River Studios loaded, showing a send knob named for each of the three amps, above a bus unit with a glue compressor and a tape stage.">
+      <figcaption class="cap">The Studio page. A send per amp into the shared room, then glue and tape across the sum.</figcaption>
+    </figure>
+
+    <div style="margin-top:clamp(40px,5vw,60px);background:#1b1c1f;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:clamp(26px,3.4vw,38px)">
+      <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#8d8a84;margin-bottom:14px">AND THE THINGS YOU'D EXPECT</div>
+      <p style="margin:0;font:400 16.5px/1.7 'Barlow',sans-serif;color:#9a9893;max-width:74ch">A chromatic tuner that can mute the output while you use it. A metronome. Tap tempo, and sync to your host's clock. MIDI learn, so a foot controller can work the knobs and change presets. Save your own presets and star the ones you keep coming back to. Drag the corner to resize the whole thing, or run it full screen.</p>
     </div>
   </div>
 </section>
 
-<section id="thesis" style="background:#18181b;border-top:1px solid rgba(255,255,255,.06);padding:clamp(76px,9vw,132px) clamp(20px,5vw,48px)">
+<section id="status" style="padding:clamp(70px,8vw,120px) clamp(20px,5vw,48px)">
   <div style="max-width:1140px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;gap:clamp(44px,6vw,84px)">
       <div style="flex:1 1 380px;min-width:300px">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:26px">
           <span style="width:38px;height:1px;background:#f0a644"></span>
-          <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">THE THESIS</span>
+          <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">WHAT'S DONE</span>
         </div>
-        <p style="margin:0;font:500 clamp(22px,2.8vw,32px)/1.26 'Barlow',sans-serif;color:#6b6863">Most guitar plugins sell you a sound and ask you to trust them.</p>
-        <p style="margin:14px 0 0;font:600 clamp(26px,3.4vw,40px)/1.2 'Barlow',sans-serif;letter-spacing:-.01em;color:#efece7">Tone Farm is built by someone who <span style="color:#f0a644">measures</span>.</p>
-        <p style="margin:26px 0 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:50ch">No artist signatures, no mystery secret sauce. A curated studio assembled by a working engineer — plain about what each part does, and honest about what's proven versus what's still a prototype. That contrast is the moat.</p>
+        <h2 style="margin:0;font:600 clamp(28px,3.6vw,42px)/1.14 'Barlow',sans-serif;letter-spacing:-.01em;color:#efece7;max-width:18ch">It runs. Now it has to sound right.</h2>
+        <p style="margin:24px 0 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:52ch">The plugin builds, loads, passes Apple's validation and holds up under a render harness. Every page in the screenshots above is finished and wired to real DSP.</p>
+        <p style="margin:16px 0 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:52ch">What's left is the slow part: sitting with a guitar and voicing it by ear, one stage at a time, until the defaults are worth trusting. Three reverbs currently default to on at once, which is exactly the kind of thing that pass is for.</p>
+        <div style="margin:30px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)">
+          <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#8d8a84;margin-bottom:12px">IF AND WHEN IT SHIPS</div>
+          <p style="margin:0;font:500 11.5px 'JetBrains Mono',monospace;letter-spacing:.13em;color:#9a9893;line-height:2.1">AU · VST3 · STANDALONE<br>MACOS 11+ · APPLE SILICON AND INTEL<br><span style="color:#6b6863">NO PRICE AND NO DATE YET</span></p>
+        </div>
       </div>
 
       <div style="flex:1 1 340px;min-width:300px">
         <div style="background:#1b1c1f;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:clamp(24px,3vw,32px)">
-          <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#8d8a84;margin-bottom:4px">WHAT'S PROVEN, WHAT'S A PROTOTYPE</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Signal-chain framework</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#161618;background:#f0a644;padding:4px 9px;border-radius:3px">WORKING</span></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">EQ &amp; dynamics</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#f0a644;border:1px solid rgba(240,166,68,.5);padding:3px 8px;border-radius:3px">IN PROGRESS</span></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Amp &amp; cab models</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#f0a644;border:1px solid rgba(240,166,68,.5);padding:3px 8px;border-radius:3px">IN PROGRESS</span></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Pedals, verb &amp; trem</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#f0a644;border:1px solid rgba(240,166,68,.5);padding:3px 8px;border-radius:3px">IN PROGRESS</span></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Sanctuary &amp; Old School rooms</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#cdc9c2;border:1px solid rgba(255,255,255,.2);padding:3px 8px;border-radius:3px">APPROXIMATION</span></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Measured impulse responses</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#6b6863;border:1px solid rgba(255,255,255,.12);padding:3px 8px;border-radius:3px">PLANNED</span></div>
+          <div style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#8d8a84;margin-bottom:4px">HONEST STATUS</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Three-amp rig, cabs, mics</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#161618;background:#f0a644;padding:4px 9px;border-radius:3px">WORKING</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Pedals, EQ, compression, delay</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#161618;background:#f0a644;padding:4px 9px;border-radius:3px">WORKING</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Tuner, metronome, MIDI learn</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#161618;background:#f0a644;padding:4px 9px;border-radius:3px">WORKING</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">AU, VST3 and Standalone</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#161618;background:#f0a644;padding:4px 9px;border-radius:3px">WORKING</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Voicing it by ear</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#f0a644;border:1px solid rgba(240,166,68,.5);padding:3px 8px;border-radius:3px">IN PROGRESS</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Sanctuary &amp; Old School</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#cdc9c2;border:1px solid rgba(255,255,255,.2);padding:3px 8px;border-radius:3px">MODELED</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Measured IRs of the real rooms</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#6b6863;border:1px solid rgba(255,255,255,.12);padding:3px 8px;border-radius:3px">PLANNED</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0"><span style="font:500 13.5px 'Barlow',sans-serif;color:#cdc9c2">Loading your own cab IRs</span><span style="font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#6b6863;border:1px solid rgba(255,255,255,.12);padding:3px 8px;border-radius:3px">PLANNED</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="follow" style="padding:clamp(76px,9vw,132px) clamp(20px,5vw,48px)">
+<section id="follow" style="background:#18181b;border-top:1px solid rgba(255,255,255,.06);padding:clamp(70px,8vw,120px) clamp(20px,5vw,48px)">
   <div style="max-width:660px;margin:0 auto;text-align:center">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;justify-content:center">
       <span style="width:38px;height:1px;background:#f0a644"></span>
       <span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#f0a644">FOLLOW THE BUILD</span>
       <span style="width:38px;height:1px;background:#f0a644"></span>
     </div>
-    <h2 style="margin:0;font:600 clamp(30px,4.4vw,52px)/1.1 'Barlow',sans-serif;letter-spacing:-.015em;color:#efece7">Watch a studio get measured.</h2>
-    <p style="margin:20px auto 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:48ch">No mailing-list spam, no launch hype. Occasional notes from the bench as Tone Farm comes together — and the day the real rooms get captured.</p>
+    <h2 style="margin:0;font:600 clamp(30px,4.2vw,50px)/1.1 'Barlow',sans-serif;letter-spacing:-.015em;color:#efece7">Watch it get finished.</h2>
+    <p style="margin:20px auto 0;font:400 16px/1.66 'Barlow',sans-serif;color:#9a9893;max-width:50ch">Notes from the bench when there's something worth saying: what got built, what got measured, what turned out to be wrong. And the week the rooms finally get captured.</p>
 
     <form id="notify-form" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px">
       <input id="notify-email" name="email" type="email" required placeholder="you@studio.com" autocomplete="email" class="notify-input" style="flex:1 1 260px;min-width:0;max-width:340px;background:#1b1c1f;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:13px 16px;color:#efece7;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.02em;outline:none"/>
@@ -318,7 +355,7 @@ a{color:inherit}
     <p style="margin:0;font:400 13.5px/1.5 'Barlow',sans-serif;color:#8d8a84;max-width:42ch">Tone Farm is a Warren Labs product — the lab's measure-it-first habit, applied to guitar tone.</p>
   </div>
   <div style="max-width:1140px;margin:30px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
-    <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#5c5a56">TONE.FARM · v0.1 · IN DEVELOPMENT</span>
+    <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#5c5a56">TONE.FARM · IN DEVELOPMENT</span>
     <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#5c5a56">© 2026 WARREN LABS</span>
   </div>
 </footer>
@@ -326,36 +363,6 @@ a{color:inherit}
 <script>
 (function () {
   'use strict';
-
-  // --- Reverb decay meters -------------------------------------------------
-  // Ported verbatim from the design's renderVals(): 50 bars per room, amber
-  // intensity tracking the decay envelope.
-  var N = 50;
-  function amber(f) { return 'rgba(240,166,68,' + (0.85 * f + 0.12).toFixed(3) + ')'; }
-
-  function buildBars(kind) {
-    var html = '';
-    for (var i = 0; i < N; i++) {
-      var f, h;
-      if (kind === 'Sanctuary') {
-        // Smooth, long, enveloping exponential tail (RT60 ~2.4s).
-        f = Math.exp(-i / 24);
-        h = Math.max(2, Math.round(f * 54) + (i % 3 === 0 ? 1 : 0));
-      } else {
-        // Sharp early reflections, fast bright decay (RT60 ~1.0s).
-        var env = Math.exp(-i / 10);
-        var reflect = i < 16 ? (1 + 0.55 * Math.sin(i * 1.9)) : 1;
-        f = Math.min(1, env * reflect);
-        h = Math.max(2, Math.round(f * 56));
-      }
-      html += '<span style="width:3px;height:' + h + 'px;border-radius:1px;background:' + amber(f) + '"></span>';
-    }
-    return html;
-  }
-
-  document.querySelectorAll('.decay').forEach(function (el) {
-    el.innerHTML = buildBars(el.getAttribute('data-decay'));
-  });
 
   // --- Room engage toggle --------------------------------------------------
   var cards = Array.prototype.slice.call(document.querySelectorAll('.room-card'));
@@ -376,14 +383,10 @@ a{color:inherit}
   });
 
   // --- Follow-the-build: waitlist capture ---------------------------------
-  // Posts the email to a form backend, fires a Meta Pixel "Lead" on success,
-  // and shows an inline confirmation.
-  //
-  // SETUP: create a free form at https://formspree.io, point it at your inbox,
-  // and paste its endpoint below (looks like https://formspree.io/f/abcdwxyz).
-  // Until that's set, the form quietly falls back to the old mailto handoff so
-  // the live site never has a dead signup box.
-  var FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+  // Posts the email to Formspree, fires a Meta Pixel "Lead" on success, and
+  // shows an inline confirmation. If the endpoint is ever cleared back to a
+  // placeholder, the form falls back to a mailto handoff rather than dying.
+  var FORM_ENDPOINT = 'https://formspree.io/f/meeyaedy';
 
   var form     = document.getElementById('notify-form');
   var done     = document.getElementById('notify-done');
@@ -414,7 +417,7 @@ a{color:inherit}
       var email = (document.getElementById('notify-email').value || '').trim();
       if (!email) return;
 
-      // Endpoint not configured yet → keep the mailto handoff working.
+      // Endpoint not configured → keep the mailto handoff working.
       if (FORM_ENDPOINT.indexOf('YOUR_FORM_ID') !== -1) {
         trackLead();
         mailtoFallback(email);
